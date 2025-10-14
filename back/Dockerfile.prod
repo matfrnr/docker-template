@@ -1,0 +1,33 @@
+# Multi-stage build pour optimiser la taille de l'image
+FROM node:18-alpine AS builder
+
+WORKDIR /app
+
+# Copier les fichiers de dépendances
+COPY package*.json ./
+
+# Installer uniquement les dépendances de production
+RUN npm ci --only=production
+
+# Copier le code source
+COPY . .
+
+# Image finale
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copier depuis le builder
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package*.json ./
+COPY --from=builder /app/server.js ./
+
+# Créer un utilisateur non-root pour la sécurité
+RUN addgroup -g 1001 -S nodejs && \
+    adduser -S nodejs -u 1001
+
+USER nodejs
+
+EXPOSE 3001
+
+CMD ["node", "server.js"]
