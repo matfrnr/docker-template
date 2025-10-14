@@ -36,7 +36,7 @@ function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <h1>🚀 Template Docker Project</h1>
+        <h1>🚀 Template Docker Project !</h1>
 
         <div className="status-container">
           <div className="status-card">
