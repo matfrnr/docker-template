@@ -6,10 +6,13 @@ function App() {
   const [dbStatus, setDbStatus] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  // Utiliser la variable d'environnement ou fallback sur localhost pour le développement
+  const API_URL = process.env.REACT_APP_API_URL || "http://localhost:3001";
+
   useEffect(() => {
     const checkBackend = async () => {
       try {
-        const response = await fetch("http://localhost:3001/api/health");
+        const response = await fetch(`${API_URL}/api/health`);
         const data = await response.json();
         setBackendStatus(data);
       } catch (error) {
@@ -19,7 +22,7 @@ function App() {
 
     const checkDatabase = async () => {
       try {
-        const response = await fetch("http://localhost:3001/api/users");
+        const response = await fetch(`${API_URL}/api/users`);
         const data = await response.json();
         setDbStatus(data);
       } catch (error) {
@@ -31,7 +34,7 @@ function App() {
 
     checkBackend();
     checkDatabase();
-  }, []);
+  }, [API_URL]);
 
   return (
     <div className="App">
