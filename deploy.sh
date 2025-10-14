@@ -5,8 +5,8 @@
 
 set -e
 
-COMPOSE_FILE="docker-compose.prod.yml"
-ENV_FILE=".env.production"
+COMPOSE_FILE="docker-compose.prod.registry.yml"
+ENV_FILE=".env"
 
 # Couleurs pour l'output
 RED='\033[0;31m'
